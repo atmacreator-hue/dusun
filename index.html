@@ -454,6 +454,19 @@ body.cutscene #hud, body.cutscene #hotbar, body.cutscene #touch, body.cutscene #
   .ui #dialog-choices button { min-height: 42px; font-size: 14px; border-width: 9px 16px; } /* 40 px is the smallest touch target the smoke test allows */
   .ui #minimap { width: 108px; height: 72px; border-width: 7px; }
 }
+
+/* phones held sideways (iPhone Safari leaves about 310px of height): the place name sits low, clear of the hint note
+   and the player; the name screen's two looks become short cards. Last in the file so it wins over the rules above. */
+@media (max-height: 480px) and (orientation: landscape) {
+  #place { top: auto; bottom: calc(78px + var(--sb)); padding: 4px 16px; font-size: 17px; }
+  #place .place-line { font-size: 12px; margin-top: 2px; }
+  .look-pick { margin-bottom: 6px; }
+  .look-pick button { flex-direction: row; justify-content: center; gap: 10px; min-height: 0; padding: 4px 8px; }
+  .look-pick canvas { width: 36px; height: 54px; }
+  #modal.scene p.small { margin: 2px 0; }
+  #modal.scene h2 + p.small { display: none; } /* "the village will call you this": the title says enough on a short screen */
+  #modal { padding-top: max(4px, var(--st)); padding-bottom: max(4px, var(--sb)); }
+}
 </style>
 </head>
 <body>
